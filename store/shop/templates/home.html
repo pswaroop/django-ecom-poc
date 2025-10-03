@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Home - E-Commerce Site{% endblock %}
+{% block content %}
+<h1 class="mb-4">Products</h1>
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">{{ product.description }}</p>
+                <p class="card-text"><strong>Price:</strong> ₹{{ product.price }}</p>
+                <button class="btn btn-primary add-to-cart-btn" data-product-id="{{ product.id }}">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<script>
+document.querySelectorAll('.add-to-cart-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        fetch('/add-to-cart/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: 'product=' + btn.getAttribute('data-product-id')
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.success) {
+                alert('Product added to cart!');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

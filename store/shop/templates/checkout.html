@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - E-Commerce Site{% endblock %}
+{% block content %}
+<h1 class="mt-5">Checkout</h1>
+<form method="post" class="mt-3">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">Address:</label>
+        <input type="text" name="address" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Phone:</label>
+        <input type="text" name="phone" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-warning">Place Order</button>
+</form>
+{% endblock %}
